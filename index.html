@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAI Cerdas: Belajar & Uji Khulafaurrasyidin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Menggunakan ikon Phosphor Icons (alternatif modern untuk Font Awesome) -->
+    <script src="https://unpkg.com/@phosphor-icons/web@2.0.3"></script>
+
+    <style>
+        /* Gaya dasar dan palet warna ceria */
+        :root {
+            --color-primary: #4f46e5; /* Indigo-600 */
+            --color-secondary: #06b6d4; /* Cyan-500 */
+            --color-accent-1: #10b981; /* Emerald-500 */
+            --color-accent-2: #f59e0b; /* Amber-500 */
+            --color-background: #f0f9ff; /* Blue-50 */
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--color-background);
+            transition: all 0.3s ease-in-out;
+        }
+        .card {
+            background-color: white;
+            border-radius: 1.5rem; /* rounded-3xl */
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s ease-out;
+        }
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+        }
+        .btn-primary {
+            background-color: var(--color-primary);
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 9999px; /* rounded-full */
+            font-weight: 700;
+            box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.5), 0 2px 4px -1px rgba(79, 70, 229, 0.3);
+            transition: background-color 0.2s, transform 0.1s;
+        }
+        .btn-primary:hover {
+            background-color: #4338ca; /* Indigo-700 */
+            transform: translateY(-1px);
+        }
+        .btn-quiz {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 1rem 1.5rem;
+            margin-bottom: 0.75rem;
+            border-radius: 1rem; /* rounded-xl */
+            font-weight: 600;
+            border: 2px solid var(--color-secondary);
+            background-color: white;
+            transition: all 0.2s;
+        }
+        .btn-quiz:hover {
+            background-color: var(--color-secondary);
+            color: white;
+            transform: scale(1.02);
+        }
+        .btn-quiz.selected {
+            background-color: var(--color-primary);
+            border-color: var(--color-primary);
+            color: white;
+        }
+        .btn-quiz.disabled-state {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+        .progress-bar {
+            height: 10px;
+            background-color: var(--color-accent-2);
+            border-radius: 9999px;
+            transition: width 0.3s ease-in-out;
+        }
+        .confetti-effect {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div id="app" class="max-w-4xl mx-auto">
+
+        <!-- Header Aplikasi -->
+        <header class="text-center mb-10 p-6 bg-white card shadow-xl">
+            <div class="flex items-center justify-center text-5xl text-yellow-500 mb-2">
+                <i class="ph-fill ph-book-open-text"></i>
+            </div>
+            <h1 class="text-4xl font-extrabold text-gray-800">PAI Cerdas</h1>
+            <p class="text-lg text-gray-500">Uji Pemahaman Khulafaurrasyidin dengan Gembira!</p>
+        </header>
+
+        <!-- Area Konten Utama -->
+        <div id="content-area">
+
+            <!-- Tampilan Awal: Materi -->
+            <section id="materi-view" class="space-y-8">
+                <h2 class="text-3xl font-bold text-center text-indigo-700 mb-6">Materi: Jasa Khulafaurrasyidin</h2>
+                
+                <div class="card p-6 md:p-8 bg-indigo-100 border-l-8 border-indigo-500">
+                    <h3 class="text-2xl font-bold text-indigo-800 mb-4 flex items-center">
+                        <i class="ph ph-target-three text-3xl mr-3"></i> 
+                        Khulafaurrasyidin
+                    </h3>
+                    <p class="text-gray-700 mb-4">Mereka adalah empat sahabat utama Nabi Muhammad SAW yang melanjutkan kepemimpinan umat Islam setelah wafatnya beliau. Mereka adalah pemimpin yang mendapat petunjuk, dan masa kepemimpinan mereka penuh dengan sejarah emas bagi peradaban Islam.</p>
+                    <p class="text-sm font-semibold text-indigo-600">Pelajari jasa-jasa mereka sebelum memulai kuis seru!</p>
+                </div>
+
+                <!-- Kartu Detail Khulafaurrasyidin -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                    <!-- Abu Bakar -->
+                    <div class="card p-6 bg-emerald-50 border-t-4 border-emerald-500">
+                        <h4 class="text-xl font-bold text-emerald-700 flex items-center mb-2">
+                            <i class="ph-fill ph-user-circle-gear text-2xl mr-2"></i> Abu Bakar Ash-Shiddiq (2 Tahun)
+                        </h4>
+                        <ul class="list-disc list-inside text-gray-600 ml-4 space-y-1">
+                            <li>Memerangi kaum Murtad dan Nabi Palsu (Perang Riddah).</li>
+                            <li>Mengumpulkan (kodifikasi) ayat-ayat Al-Qur'an.</li>
+                            <li>Memulai perluasan ke wilayah Syam.</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Umar bin Khattab -->
+                    <div class="card p-6 bg-cyan-50 border-t-4 border-cyan-500">
+                        <h4 class="text-xl font-bold text-cyan-700 flex items-center mb-2">
+                            <i class="ph-fill ph-user-circle-gear text-2xl mr-2"></i> Umar bin Khattab Al-Faruq (10 Tahun)
+                        </h4>
+                        <ul class="list-disc list-inside text-gray-600 ml-4 space-y-1">
+                            <li>Menetapkan Kalender Hijriah sebagai penanggalan.</li>
+                            <li>Membentuk lembaga/departemen (Diwan) pemerintahan.</li>
+                            <li>Perluasan wilayah Islam secara masif.</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Utsman bin Affan -->
+                    <div class="card p-6 bg-amber-50 border-t-4 border-amber-500">
+                        <h4 class="text-xl font-bold text-amber-700 flex items-center mb-2">
+                            <i class="ph-fill ph-user-circle-gear text-2xl mr-2"></i> Utsman bin Affan Dzun Nurain (12 Tahun)
+                        </h4>
+                        <ul class="list-disc list-inside text-gray-600 ml-4 space-y-1">
+                            <li>Menstandarisasi bacaan Al-Qur'an (Mushaf Utsmani).</li>
+                            <li>Mendirikan armada laut (angkatan laut) Islam pertama.</li>
+                            <li>Perluasan Masjid Nabawi.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Ali bin Abi Thalib -->
+                    <div class="card p-6 bg-pink-50 border-t-4 border-pink-500">
+                        <h4 class="text-xl font-bold text-pink-700 flex items-center mb-2">
+                            <i class="ph-fill ph-user-circle-gear text-2xl mr-2"></i> Ali bin Abi Thalib K. Wajhah (5 Tahun)
+                        </h4>
+                        <ul class="list-disc list-inside text-gray-600 ml-4 space-y-1">
+                            <li>Mengembangkan Ilmu Nahwu (tata bahasa Arab).</li>
+                            <li>Memindahkan pusat pemerintahan ke Kufah.</li>
+                            <li>Menghadapi konflik internal (Fitnah Kubra).</li>
+                        </ul>
+                    </div>
+
+                </div>
+
+                <div class="flex justify-center pt-8">
+                    <button id="start-quiz-btn" class="btn-primary flex items-center">
+                        Mulai Kuis Sekarang! <i class="ph ph-arrow-right ml-2 text-xl"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Tampilan Kuis Interaktif -->
+            <section id="quiz-view" class="hidden">
+                <div class="card p-6 md:p-8">
+                    
+                    <div class="flex justify-between items-center mb-4 border-b pb-3">
+                        <h3 class="text-xl font-bold text-gray-800">Soal ke-<span id="current-question-number">1</span> dari <span id="total-questions">10</span></h3>
+                        <div class="flex items-center text-xl font-bold text-cyan-600">
+                            <i class="ph-fill ph-star text-3xl mr-1 text-yellow-500"></i> Level: <span id="difficulty-level" class="ml-1">Mudah</span>
+                        </div>
+                    </div>
+
+                    <div class="w-full bg-gray-200 rounded-full mb-6">
+                        <div id="progress-bar" class="progress-bar w-0"></div>
+                    </div>
+
+                    <p id="quiz-question" class="text-2xl font-semibold text-gray-900 mb-8">Pertanyaan akan muncul di sini.</p>
+
+                    <!-- Pilihan Jawaban -->
+                    <div id="answer-options" class="space-y-4 mb-8">
+                        <!-- Tombol Jawaban akan di-generate di sini -->
+                    </div>
+
+                    <!-- Area Feedback & Tombol Lanjut -->
+                    <div id="feedback-area" class="min-h-[50px] mb-4">
+                        <!-- Feedback hasil jawaban akan muncul di sini -->
+                    </div>
+
+                    <div class="flex justify-between">
+                        <button id="show-hint-btn" class="text-sm font-semibold text-gray-600 hover:text-gray-800 flex items-center transition duration-150">
+                            <i class="ph ph-lightbulb-fil text-xl mr-1 text-amber-500"></i> Butuh Petunjuk?
+                        </button>
+                        <button id="next-question-btn" class="btn-primary px-6 py-2 opacity-50 cursor-not-allowed" disabled>
+                            Lanjut <i class="ph ph-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tampilan Hasil -->
+            <section id="result-view" class="hidden text-center">
+                <div class="card p-6 md:p-10 bg-white shadow-2xl">
+                    <h2 class="text-4xl font-extrabold text-indigo-700 mb-4">Hasil Belajarmu!</h2>
+                    
+                    <!-- Visualisasi Emoji & Skor -->
+                    <div class="flex flex-col items-center justify-center mb-8">
+                        <div id="result-emoji" class="text-8xl mb-4"></div>
+                        <p id="result-message" class="text-2xl font-semibold text-gray-700 mb-2"></p>
+                        <p class="text-lg font-bold text-gray-600">Skor Akhir: <span id="final-score" class="text-4xl text-emerald-500 ml-2 font-extrabold">0</span></p>
+                    </div>
+
+                    <!-- Chart Visualisasi Nilai -->
+                    <div class="w-full max-w-sm mx-auto mb-8">
+                        <canvas id="scoreChart"></canvas>
+                    </div>
+                    
+                    <!-- Tombol Aksi -->
+                    <div class="flex justify-center space-x-4">
+                        <button id="review-btn" class="btn-primary bg-cyan-500 hover:bg-cyan-600 flex items-center">
+                            <i class="ph ph-book-open-text mr-2"></i> Ulangi Materi
+                        </button>
+                        <button id="restart-quiz-btn" class="btn-primary flex items-center">
+                            <i class="ph ph-arrows-clockwise mr-2"></i> Coba Lagi
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Confetti Effect Container -->
+                <div id="confetti-container" class="confetti-effect hidden"></div>
+            </section>
+
+        </div>
+
+    </div>
+    
+    <script>
+        // --- 1. DATA KUIS (10 Soal Berjenjang) ---
+        const quizData = [
+            // Level 1: Mudah (Fakta Dasar)
+            { 
+                question: "Siapakah yang mendapat julukan Ash-Shiddiq karena selalu membenarkan Nabi?", 
+                difficulty: "Mudah",
+                options: [
+                    { text: "Umar bin Khattab", isCorrect: false, rationale: "Umar bin Khattab dikenal dengan julukan Al-Faruq (pemisah antara kebenaran dan kebatilan)." },
+                    { text: "Abu Bakar", isCorrect: true, rationale: "Julukan Ash-Shiddiq diberikan kepada Abu Bakar karena kesetiaan dan pembenarannya terhadap semua yang disampaikan Nabi." },
+                    { text: "Utsman bin Affan", isCorrect: false, rationale: "Utsman bin Affan memiliki julukan Dzun Nurain karena menikahi dua putri Nabi." },
+                    { text: "Ali bin Abi Thalib", isCorrect: false, rationale: "Ali bin Abi Thalib mendapat julukan Karramallahu Wajhah (orang yang dimuliakan wajahnya)." }
+                ],
+                hint: "Julukan ini diberikan karena ia adalah orang pertama yang membenarkan peristiwa Isra' Mi'raj."
+            },
+            { 
+                question: "Siapakah khalifah yang menjabat paling lama, yaitu selama 12 tahun?", 
+                difficulty: "Mudah",
+                options: [
+                    { text: "Abu Bakar", isCorrect: false, rationale: "Abu Bakar menjabat selama kurang lebih 2 tahun, fokus pada konsolidasi internal." },
+                    { text: "Ali bin Abi Thalib", isCorrect: false, rationale: "Ali bin Abi Thalib menjabat selama kurang lebih 5 tahun, fokus pada konflik internal." },
+                    { text: "Utsman bin Affan", isCorrect: true, rationale: "Utsman bin Affan menjabat sekitar 12 tahun, masa pemerintahannya adalah yang terpanjang." },
+                    { text: "Umar bin Khattab", isCorrect: false, rationale: "Umar bin Khattab menjabat selama kurang lebih 10 tahun, fokus pada perluasan dan administrasi." }
+                ],
+                hint: "Khalifah ini berjasa besar dalam penulisan Mushaf Utsmani."
+            },
+            // Level 2: Sedang (Konsep Jasa)
+            { 
+                question: "Jasa utama Khalifah Abu Bakar yang sangat penting untuk pelestarian Al-Qur'an adalah...", 
+                difficulty: "Sedang",
+                options: [
+                    { text: "Menetapkan Kalender Hijriah", isCorrect: false, rationale: "Kalender Hijriah ditetapkan pada masa Khalifah Umar bin Khattab." },
+                    { text: "Menstandarisasi bacaan Al-Qur'an", isCorrect: false, rationale: "Standarisasi bacaan (Mushaf Utsmani) dilakukan oleh Khalifah Utsman bin Affan." },
+                    { text: "Memimpin Perang Riddah", isCorrect: true, rationale: "Perang Riddah (melawan kaum murtad) merupakan jasa besar Abu Bakar untuk mengamankan keutuhan negara Islam." },
+                    { text: "Membangun Armada Laut", isCorrect: false, rationale: "Armada laut didirikan pada masa Khalifah Utsman bin Affan." }
+                ],
+                hint: "Ingat, tugas utamanya adalah mengamankan negara dari ancaman internal setelah wafatnya Nabi."
+            },
+            { 
+                question: "Sistem penanggalan yang digunakan umat Islam, yaitu Kalender Hijriah, mulai ditetapkan pada masa Khalifah...", 
+                difficulty: "Sedang",
+                options: [
+                    { text: "Utsman bin Affan", isCorrect: false, rationale: "Utsman bin Affan fokus pada standarisasi Al-Qur'an dan pembangunan angkatan laut." },
+                    { text: "Ali bin Abi Thalib", isCorrect: false, rationale: "Ali bin Abi Thalib fokus pada pengembangan ilmu Nahwu dan pemindahan ibu kota." },
+                    { text: "Umar bin Khattab", isCorrect: true, rationale: "Umar bin Khattab menetapkan Kalender Hijriah sebagai kebutuhan administrasi negara yang meluas." },
+                    { text: "Abu Bakar", isCorrect: false, rationale: "Abu Bakar fokus pada perang Riddah dan pengumpulan Al-Qur'an." }
+                ],
+                hint: "Khalifah ini dikenal sebagai 'Arsitek Negara Islam' karena jasanya dalam menata administrasi."
+            },
+            { 
+                question: "Salah satu penyebab Ali bin Abi Thalib memindahkan ibu kota dari Madinah ke Kufah adalah untuk...", 
+                difficulty: "Sedang",
+                options: [
+                    { text: "Menghindari peperangan dengan Romawi", isCorrect: false, rationale: "Pemindahan ke Kufah lebih didorong oleh alasan politik internal dan efisiensi administrasi." },
+                    { text: "Mendekati basis pendukung dan pusat strategi militer baru", isCorrect: true, rationale: "Kufah, yang terletak di Irak, lebih sentral dan menjadi pusat kekuatan militer baru di tengah konflik internal." },
+                    { text: "Melanjutkan standarisasi Mushaf Al-Qur'an", isCorrect: false, rationale: "Proses standarisasi Al-Qur'an sudah selesai pada masa Utsman bin Affan." },
+                    { text: "Memulai proyek pembangunan Baitul Mal pertama", isCorrect: false, rationale: "Baitul Mal sudah didirikan sejak masa Abu Bakar." }
+                ],
+                hint: "Keputusan ini berkaitan erat dengan kondisi politik dan konflik internal yang terjadi saat itu."
+            },
+            { 
+                question: "Mengapa Mushaf Utsmani yang dilakukan Utsman bin Affan sangat penting bagi umat Islam?", 
+                difficulty: "Sedang",
+                options: [
+                    { text: "Mushaf Utsmani digunakan untuk mencatat semua hadis Nabi", isCorrect: false, rationale: "Mushaf Utsmani hanya berisi Al-Qur'an, bukan Hadis." },
+                    { text: "Mushaf Utsmani adalah koleksi pertama Al-Qur'an yang dikumpulkan", isCorrect: false, rationale: "Koleksi pertama dilakukan pada masa Abu Bakar." },
+                    { text: "Mushaf Utsmani menjadi rujukan tunggal untuk menyatukan bacaan Al-Qur'an", isCorrect: true, rationale: "Standarisasi bacaan ini mencegah perpecahan umat akibat perbedaan dialek dan qiraat." },
+                    { text: "Mushaf Utsmani berisi interpretasi resmi dari para Sahabat", isCorrect: false, rationale: "Mushaf Utsmani adalah teks murni Al-Qur'an, bukan tafsir atau interpretasi." }
+                ],
+                hint: "Jasa ini dilakukan karena ada kekhawatiran umat Islam akan perpecahan dalam cara membaca Al-Qur'an."
+            },
+            // Level 3: Sulit (Analisis & Penerapan)
+            { 
+                question: "Jika di masa Khalifah Umar bin Khattab, wilayah Islam meluas hingga Persia, sistem apakah yang ia kembangkan untuk memastikan administrasi wilayah yang jauh tetap berjalan dengan baik?", 
+                difficulty: "Sulit",
+                options: [
+                    { text: "Sistem Syura (Musyawarah) tetap menjadi satu-satunya dasar hukum", isCorrect: false, rationale: "Sistem Syura hanya berlaku di pusat, wilayah yang jauh butuh struktur administratif yang lebih praktis." },
+                    { text: "Pembentukan Diwan (Departemen) seperti Diwanul Kharaj dan Diwanul Jund", isCorrect: true, rationale: "Pembentukan Diwan, lembaga administrasi dan militer, adalah solusi Umar untuk mengelola wilayah yang sangat luas dan kompleks." },
+                    { text: "Kewajiban seluruh rakyat untuk pindah ke ibu kota Madinah", isCorrect: false, rationale: "Kewajiban pindah tidak realistis dan tidak pernah diterapkan." },
+                    { text: "Menyerahkan sepenuhnya kekuasaan wilayah kepada gubernur lokal yang lama", isCorrect: false, rationale: "Umar mengangkat gubernur baru dari kalangan Sahabat yang terpercaya dan diawasi ketat." }
+                ],
+                hint: "Jawabannya melibatkan pembentukan lembaga-lembaga baru yang berfungsi sebagai kementerian atau departemen."
+            },
+            { 
+                question: "Dalam konteks Budi Pekerti, keputusan Khalifah Abu Bakar untuk memerangi kaum murtad mencerminkan sikap utama seorang pemimpin, yaitu...", 
+                difficulty: "Sulit",
+                options: [
+                    { text: "Kelembutan dan Kasih Sayang", isCorrect: false, rationale: "Meskipun lembut, tindakannya menunjukkan ketegasan dalam menjaga prinsip." },
+                    { text: "Sikap Netral dan Toleransi yang Mutlak", isCorrect: false, rationale: "Ketegasan dalam menjaga prinsip agama dan negara bukanlah sikap netral mutlak." },
+                    { text: "Ketegasan (As-Shiddiq) dalam Menjaga Prinsip dan Keutuhan Negara", isCorrect: true, rationale: "Ketegasan Abu Bakar sangat penting untuk menjaga keutuhan akidah dan politik umat di masa kritis." },
+                    { text: "Sikap fokus pada pengembangan ilmu pengetahuan semata", isCorrect: false, rationale: "Prioritas utamanya saat itu adalah stabilitas politik dan keutuhan agama." }
+                ],
+                hint: "Tindakan ini menunjukkan karakter utama Abu Bakar, yaitu ketegasan yang didasari keyakinan."
+            },
+            { 
+                question: "Ali bin Abi Thalib dikenal sebagai ahli strategi dan ilmu pengetahuan. Jasa beliau dalam mengembangkan Ilmu Nahwu (tata bahasa Arab) bertujuan utama untuk...", 
+                difficulty: "Sulit",
+                options: [
+                    { text: "Menghafal Al-Qur'an dengan lebih cepat", isCorrect: false, rationale: "Tujuan Nahwu adalah untuk memahami teks, bukan menghafal." },
+                    { text: "Menciptakan bahasa baru untuk diplomat", isCorrect: false, rationale: "Nahwu adalah tata bahasa Arab, bukan bahasa baru." },
+                    { text: "Mencegah kesalahan bacaan dan pemahaman Al-Qur'an serta Hadis oleh non-Arab", isCorrect: true, rationale: "Perluasan wilayah menyebabkan banyak non-Arab memeluk Islam, sehingga Nahwu penting untuk menjaga kemurnian pembacaan teks suci." },
+                    { text: "Memperluas wilayah perdagangan hingga ke Cina", isCorrect: false, rationale: "Pengembangan Nahwu adalah murni kontribusi keilmuan dan keagamaan." }
+                ],
+                hint: "Pikirkan tentang dampak perluasan wilayah Islam terhadap orang-orang yang baru memeluk Islam dan bahasa mereka."
+            },
+            { 
+                question: "Manakah pernyataan yang paling tepat menggambarkan perbedaan fokus kepemimpinan antara Umar bin Khattab dan Utsman bin Affan?", 
+                difficulty: "Sulit",
+                options: [
+                    { text: "Umar fokus pada militer, sementara Utsman fokus pada administrasi sipil.", isCorrect: false, rationale: "Umar lebih fokus pada administrasi (Diwan), sedangkan Utsman lebih fokus pada militer (Armada Laut) dan keagamaan (Mushaf)." },
+                    { text: "Umar fokus pada penataan administrasi negara dan perluasan darat; Utsman fokus pada standarisasi Al-Qur'an dan kekuatan laut.", isCorrect: true, rationale: "Umar adalah arsitek Diwan dan Kalender Hijriah; Utsman adalah penyatu Al-Qur'an dan pendiri Angkatan Laut." },
+                    { text: "Umar fokus pada pengumpulan Al-Qur'an; Utsman fokus pada perang Riddah.", isCorrect: false, rationale: "Kedua jasa tersebut adalah kontribusi utama Khalifah Abu Bakar." },
+                    { text: "Umar fokus pada pemindahan ibu kota; Utsman fokus pada pengembangan Ilmu Nahwu.", isCorrect: false, rationale: "Kedua jasa tersebut adalah kontribusi utama Khalifah Ali bin Abi Thalib." }
+                ],
+                hint: "Bandingkan 'Arsitek Negara' dengan 'Penyatu Umat'."
+            }
+        ];
+
+        // --- 2. VARIABEL GLOBAL APLIKASI ---
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let selectedOptionIndex = null;
+        let answered = false;
+        
+        // Elemen DOM
+        const app = document.getElementById('app');
+        const materiView = document.getElementById('materi-view');
+        const quizView = document.getElementById('quiz-view');
+        const resultView = document.getElementById('result-view');
+        const startQuizBtn = document.getElementById('start-quiz-btn');
+        const nextQuestionBtn = document.getElementById('next-question-btn');
+        const showHintBtn = document.getElementById('show-hint-btn');
+        const answerOptionsContainer = document.getElementById('answer-options');
+        const feedbackArea = document.getElementById('feedback-area');
+        const progressBar = document.getElementById('progress-bar');
+        const confettiContainer = document.getElementById('confetti-container');
+
+        // --- 3. FUNGSI UTAMA KUIS ---
+
+        /** Menampilkan tampilan yang diminta. */
+        function showView(view) {
+            materiView.classList.add('hidden');
+            quizView.classList.add('hidden');
+            resultView.classList.add('hidden');
+            confettiContainer.classList.add('hidden');
+
+            if (view === 'materi') materiView.classList.remove('hidden');
+            if (view === 'quiz') quizView.classList.remove('hidden');
+            if (view === 'result') {
+                resultView.classList.remove('hidden');
+                if (score >= 80) confettiAnimation();
+            }
+        }
+
+        /** Memuat pertanyaan saat ini. */
+        function loadQuestion() {
+            if (currentQuestionIndex >= quizData.length) {
+                showResults();
+                return;
+            }
+
+            answered = false;
+            selectedOptionIndex = null;
+            feedbackArea.innerHTML = '';
+            
+            const currentQuestion = quizData[currentQuestionIndex];
+            
+            // Perbarui visual
+            document.getElementById('current-question-number').textContent = currentQuestionIndex + 1;
+            document.getElementById('total-questions').textContent = quizData.length;
+            document.getElementById('difficulty-level').textContent = currentQuestion.difficulty;
+            document.getElementById('quiz-question').textContent = currentQuestion.question;
+
+            nextQuestionBtn.disabled = true;
+            nextQuestionBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            nextQuestionBtn.classList.remove('bg-emerald-500', 'hover:bg-emerald-600');
+            
+            showHintBtn.textContent = 'Butuh Petunjuk?';
+            showHintBtn.style.pointerEvents = 'auto';
+
+            // Perbarui Progress Bar
+            progressBar.style.width = ((currentQuestionIndex / quizData.length) * 100) + '%';
+            
+            // Muat opsi jawaban
+            answerOptionsContainer.innerHTML = '';
+            currentQuestion.options.forEach((option, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'btn-quiz';
+                btn.textContent = option.text;
+                btn.dataset.index = index;
+                btn.onclick = () => selectAnswer(index);
+                answerOptionsContainer.appendChild(btn);
+            });
+        }
+
+        /** Menangani pilihan jawaban. */
+        function selectAnswer(index) {
+            if (answered) return;
+
+            // Reset kelas pada semua tombol
+            document.querySelectorAll('.btn-quiz').forEach(btn => {
+                btn.classList.remove('selected', 'bg-red-500', 'bg-emerald-500', 'hover:bg-cyan-500', 'hover:text-white', 'disabled-state');
+                btn.classList.add('border-cyan-500', 'hover:bg-cyan-500');
+                btn.style.pointerEvents = 'auto';
+            });
+
+            // Tandai pilihan saat ini
+            const selectedBtn = answerOptionsContainer.children[index];
+            selectedBtn.classList.add('selected');
+            selectedOptionIndex = index;
+            
+            // Aktifkan tombol Lanjut
+            nextQuestionBtn.disabled = false;
+            nextQuestionBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            nextQuestionBtn.classList.add('bg-emerald-500', 'hover:bg-emerald-600');
+            nextQuestionBtn.onclick = checkAnswer;
+        }
+        
+        /** Memeriksa jawaban yang dipilih. */
+        function checkAnswer() {
+            if (answered || selectedOptionIndex === null) return;
+            
+            answered = true;
+            const currentQuestion = quizData[currentQuestionIndex];
+            const selectedOption = currentQuestion.options[selectedOptionIndex];
+            
+            const feedbackDiv = document.createElement('div');
+            feedbackDiv.className = 'p-4 rounded-xl font-medium';
+            
+            // Nonaktifkan semua tombol setelah menjawab
+            document.querySelectorAll('.btn-quiz').forEach(btn => {
+                btn.classList.add('disabled-state');
+                btn.classList.remove('hover:bg-cyan-500', 'hover:text-white');
+                btn.style.pointerEvents = 'none';
+            });
+
+            // Tentukan hasil dan berikan feedback visual
+            if (selectedOption.isCorrect) {
+                score += 10; // Setiap jawaban benar bernilai 10 (10 soal total 100)
+                feedbackDiv.classList.add('bg-emerald-100', 'text-emerald-700', 'border-l-4', 'border-emerald-500');
+                feedbackDiv.innerHTML = `<p class="font-bold flex items-center"><i class="ph-fill ph-check-circle text-2xl mr-2"></i> Jawaban Benar! Selamat!</p><p class="mt-2 text-sm">${selectedOption.rationale}</p>`;
+                
+                // Highlight tombol benar
+                answerOptionsContainer.children[selectedOptionIndex].classList.add('bg-emerald-500', 'selected');
+            } else {
+                feedbackDiv.classList.add('bg-red-100', 'text-red-700', 'border-l-4', 'border-red-500');
+                feedbackDiv.innerHTML = `<p class="font-bold flex items-center"><i class="ph-fill ph-x-circle text-2xl mr-2"></i> Jawaban Salah.</p><p class="mt-2 text-sm">${selectedOption.rationale}</p>`;
+
+                // Highlight tombol salah dan tunjukkan yang benar
+                answerOptionsContainer.children[selectedOptionIndex].classList.add('bg-red-500', 'selected');
+                
+                const correctIndex = currentQuestion.options.findIndex(opt => opt.isCorrect);
+                answerOptionsContainer.children[correctIndex].classList.add('bg-emerald-500');
+            }
+            
+            feedbackArea.innerHTML = '';
+            feedbackArea.appendChild(feedbackDiv);
+            
+            // Ganti tombol Lanjut menjadi tombol Next
+            nextQuestionBtn.textContent = 'Soal Selanjutnya ';
+            nextQuestionBtn.classList.remove('bg-emerald-500', 'hover:bg-emerald-600');
+            nextQuestionBtn.classList.add('bg-indigo-500', 'hover:bg-indigo-600');
+            nextQuestionBtn.onclick = nextQuestion;
+            nextQuestionBtn.disabled = false;
+            nextQuestionBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            
+            showHintBtn.style.pointerEvents = 'none';
+        }
+
+        /** Pindah ke pertanyaan berikutnya. */
+        function nextQuestion() {
+            currentQuestionIndex++;
+            nextQuestionBtn.textContent = 'Lanjut ';
+            nextQuestionBtn.classList.remove('bg-indigo-500', 'hover:bg-indigo-600');
+            loadQuestion();
+        }
+
+        /** Menampilkan petunjuk */
+        function showHint() {
+            const currentQuestion = quizData[currentQuestionIndex];
+            showHintBtn.textContent = 'Petunjuk: ' + currentQuestion.hint;
+            showHintBtn.style.pointerEvents = 'none'; // Hanya bisa diklik sekali
+        }
+        
+        /** Menampilkan hasil akhir dan chart.js */
+        function showResults() {
+            document.getElementById('final-score').textContent = score;
+
+            let emoji, message;
+            if (score >= 90) {
+                emoji = '🎉';
+                message = 'Hebat! Kamu Menguasai Materi PAI dengan Sempurna!';
+            } else if (score >= 70) {
+                emoji = '🤩';
+                message = 'Kerja Bagus! Tingkatkan Sedikit Lagi, Pasti Bisa Sempurna!';
+            } else if (score >= 50) {
+                emoji = '👍';
+                message = 'Pemahamanmu Cukup Baik. Ayo Ulangi Materi Agar Lebih Mantap!';
+            } else {
+                emoji = '🙂';
+                message = 'Ayo Semangat! Pelajari Lagi Materinya, Kamu Pasti Bisa Lebih Baik!';
+            }
+            
+            document.getElementById('result-emoji').textContent = emoji;
+            document.getElementById('result-message').textContent = message;
+
+            showView('result');
+            renderScoreChart();
+        }
+
+        /** Merender Chart.js untuk visualisasi nilai. */
+        function renderScoreChart() {
+            const correct = score / 10;
+            const incorrect = quizData.length - correct;
+            const ctx = document.getElementById('scoreChart').getContext('2d');
+            
+            // Hancurkan chart lama jika ada
+            if (window.scoreChartInstance) {
+                window.scoreChartInstance.destroy();
+            }
+
+            window.scoreChartInstance = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Jawaban Benar', 'Jawaban Salah'],
+                    datasets: [{
+                        data: [correct, incorrect],
+                        backgroundColor: [
+                            'var(--color-accent-1)', // Emerald
+                            '#ff6b6b' // Merah (FF6B6B)
+                        ],
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '70%',
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                font: {
+                                    family: 'Poppins'
+                                }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed !== null) {
+                                        label += context.parsed + ' Soal';
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        /** Animasi confetti untuk skor tinggi. */
+        function confettiAnimation() {
+            const count = 100;
+            const defaults = {
+                origin: { y: 0.7 }
+            };
+
+            function fire(particleRatio, opts) {
+                // Confetti adalah implementasi custom sederhana karena library eksternal dilarang.
+                for (let i = 0; i < 25; i++) {
+                    const confetti = document.createElement('div');
+                    confetti.style.position = 'absolute';
+                    confetti.style.width = '10px';
+                    confetti.style.height = '10px';
+                    confetti.style.borderRadius = '2px';
+                    confetti.style.backgroundColor = ['#f59e0b', '#10b981', '#4f46e5', '#06b6d4'][Math.floor(Math.random() * 4)];
+                    confetti.style.left = (Math.random() * 100) + 'vw';
+                    confetti.style.top = (Math.random() * 10) + 'vh';
+                    confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                    confetti.style.opacity = Math.random();
+                    confetti.style.transition = 'all 1.5s ease-out';
+                    
+                    // Animasi jatuh sederhana (transform Y, opacity fade)
+                    setTimeout(() => {
+                        confetti.style.transform = `translateY(100vh) rotate(${Math.random() * 720}deg)`;
+                        confetti.style.opacity = '0';
+                    }, 50);
+
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, 1600);
+                    
+                    confettiContainer.appendChild(confetti);
+                }
+            }
+
+            confettiContainer.classList.remove('hidden');
+            fire(0.25, {
+                spread: 26,
+                startVelocity: 55,
+            });
+            fire(0.2, {
+                spread: 60,
+            });
+            fire(0.35, {
+                spread: 100,
+                decay: 0.91,
+                scalar: 0.8
+            });
+            fire(0.1, {
+                spread: 120,
+                startVelocity: 25,
+                decay: 0.92,
+                scalar: 1.2
+            });
+            fire(0.1, {
+                spread: 120,
+                startVelocity: 45,
+            });
+        }
+
+        // --- 4. EVENT LISTENERS & INISIALISASI ---
+
+        startQuizBtn.addEventListener('click', () => {
+            currentQuestionIndex = 0;
+            score = 0;
+            showView('quiz');
+            loadQuestion();
+        });
+
+        document.getElementById('restart-quiz-btn').addEventListener('click', () => {
+            currentQuestionIndex = 0;
+            score = 0;
+            showView('quiz');
+            loadQuestion();
+        });
+
+        document.getElementById('review-btn').addEventListener('click', () => {
+            showView('materi');
+        });
+
+        showHintBtn.addEventListener('click', showHint);
+        
+        // Mulai aplikasi dengan tampilan materi
+        showView('materi');
+    </script>
+</body>
+</html>
